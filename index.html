@@ -13,8 +13,8 @@
       display: flex; 
       flex-direction: column; 
       width: 100vw; 
-      padding: 8px; 
-      gap: 8px; 
+      padding: 6px; 
+      gap: 6px; 
       box-sizing: border-box; 
     }
     
@@ -25,25 +25,25 @@
       .right-panel { flex: 1; height: 100%; overflow-y: auto; }
     }
 
-    .left-panel, .right-panel { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-    .card { background: rgba(20, 28, 45, 0.92); backdrop-filter: blur(8px); border: 1px solid #2a3a5a; border-radius: 14px; padding: 7px 10px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5); }
+    .left-panel, .right-panel { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .card { background: rgba(20, 28, 45, 0.94); backdrop-filter: blur(8px); border: 1px solid #2a3a5a; border-radius: 12px; padding: 6px 9px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.45); }
     
-    .btn { background: #1e2b42; border: 1px solid #3a506e; color: #d7e4ff; padding: 4px 8px; border-radius: 16px; font-weight: 600; font-size: 0.70rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; touch-action: manipulation; user-select: none; }
+    .btn { background: #1e2b42; border: 1px solid #3a506e; color: #d7e4ff; padding: 4px 8px; border-radius: 14px; font-weight: 600; font-size: 0.69rem; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; touch-action: manipulation; user-select: none; white-space: nowrap; }
     .btn:hover { background: #2b3f5e; border-color: #5e8aff; }
     .btn-primary { background: #2563eb; border-color: #3b82f6; color: white; }
     .btn-danger { background: #b91c1c; border-color: #ef4444; color: white; }
     .btn-success { background: #047857; border-color: #10b981; color: white; }
     .btn-warning { background: #b45309; border-color: #d97706; color: white; }
     .btn-purple { background: #6d28d9; border-color: #8b5cf6; color: white; }
-    .btn-wire-active { background: #0d9488; border-color: #2dd4bf; color: white; box-shadow: 0 0 10px rgba(45, 212, 191, 0.4); }
+    .btn-wire-active { background: #0d9488; border-color: #2dd4bf; color: white; box-shadow: 0 0 10px rgba(45, 212, 191, 0.45); }
     
     .canvas-wrapper { 
       position: relative; 
       background: #1c222d; 
-      border-radius: 16px; 
-      border: 2px solid #2e3f60; 
+      border-radius: 14px; 
+      border: 1.5px solid #2e3f60; 
       overflow: hidden; 
-      height: 365px; 
+      height: 360px; 
       width: 100%;
       touch-action: none; 
       box-shadow: inset 0 0 25px rgba(0,0,0,0.7);
@@ -54,41 +54,40 @@
     
     canvas#circuitCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
+    /* Guía compacta en la parte inferior izquierda para no tapar el multímetro */
     .tutorial-toast {
       position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(92%, 375px);
-      background: #f8fafc;
-      color: #1e293b;
-      border-radius: 12px;
-      border-left: 6px solid #f59e0b;
-      padding: 10px 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+      bottom: 8px;
+      left: 8px;
+      width: min(62%, 265px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #f1f5f9;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      border-left: 4px solid #f59e0b;
+      padding: 7px 9px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
       z-index: 20;
-      transition: all 0.2s ease;
     }
     .tutorial-toast.hidden { display: none; }
-    .tutorial-title { font-size: 0.82rem; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
-    .tutorial-desc { font-size: 0.72rem; color: #475569; line-height: 1.35; }
-    .tutorial-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
-    .tutorial-step-counter { font-size: 0.65rem; font-weight: 700; color: #94a3b8; }
-    .tutorial-skip-btn { background: #e2e8f0; color: #334155; border: none; border-radius: 8px; padding: 4px 12px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .tutorial-skip-btn:hover { background: #cbd5e1; }
+    .tutorial-title { font-size: 0.72rem; font-weight: 800; color: #fbbf24; margin-bottom: 2px; }
+    .tutorial-desc { font-size: 0.65rem; color: #cbd5e1; line-height: 1.28; }
+    .tutorial-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
+    .tutorial-step-counter { font-size: 0.60rem; font-weight: 700; color: #94a3b8; }
+    .tutorial-skip-btn { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px; padding: 2px 8px; font-size: 0.62rem; font-weight: 700; cursor: pointer; }
 
     .help-circle-btn {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 30px;
-      height: 30px;
+      top: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #0284c7;
       color: white;
       font-weight: 800;
-      font-size: 0.9rem;
-      border: 2px solid #e0f2fe;
+      font-size: 0.8rem;
+      border: 1.5px solid #e0f2fe;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -96,29 +95,26 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.5);
       z-index: 15;
     }
-    .help-circle-btn:hover { background: #0369a1; transform: scale(1.06); }
     
-    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    @media (min-width: 640px) { .stat-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .stat-item { background: #0d1422; border-radius: 8px; padding: 4px 7px; border-left: 2.5px solid #3b82f6; }
+    .stat-label { font-size: 0.56rem; text-transform: uppercase; color: #8b9dc0; letter-spacing: 0.04em; }
+    .stat-value { font-size: 0.72rem; font-weight: 700; font-family: monospace; color: #b9d2ff; }
     
-    .stat-item { background: #0d1422; border-radius: 10px; padding: 5px 9px; border-left: 3px solid #3b82f6; }
-    .stat-label { font-size: 0.62rem; text-transform: uppercase; color: #8b9dc0; letter-spacing: 0.05em; }
-    .stat-value { font-size: 0.80rem; font-weight: 700; font-family: monospace; color: #b9d2ff; }
+    .chart-box { background: #0d1422; border-radius: 12px; padding: 9px; height: 165px; position: relative; }
+    .formula-badge { position: absolute; top: 6px; right: 10px; background: #1e2b42; padding: 2px 7px; border-radius: 10px; font-size: 0.58rem; font-family: monospace; color: #9bb9ff; border: 1px solid #2b4160; z-index: 10; }
     
-    .chart-box { background: #0d1422; border-radius: 12px; padding: 10px; height: 170px; position: relative; }
-    .formula-badge { position: absolute; top: 6px; right: 10px; background: #1e2b42; padding: 2px 8px; border-radius: 12px; font-size: 0.6rem; font-family: monospace; color: #9bb9ff; border: 1px solid #2b4160; z-index: 10; }
-    
-    input[type="number"] { background: #0d1422; border: 1px solid #2c3f5e; border-radius: 12px; padding: 3px 6px; color: white; font-size: 0.72rem; outline: none; width: 68px; }
+    input[type="number"] { background: #0d1422; border: 1px solid #2c3f5e; border-radius: 10px; padding: 2px 6px; color: white; font-size: 0.70rem; outline: none; width: 60px; }
     input[type="number"]:focus { border-color: #3b82f6; }
     
-    .switch-group { display: flex; background: #0d1422; padding: 2px; border-radius: 30px; border: 1px solid #2b3f5e; }
-    .switch-btn { padding: 3px 9px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; border: none; background: transparent; color: #8b9dc0; cursor: pointer; }
+    .switch-group { display: flex; background: #0d1422; padding: 2px; border-radius: 20px; border: 1px solid #2b3f5e; }
+    .switch-btn { padding: 2px 8px; border-radius: 16px; font-size: 0.65rem; font-weight: 600; border: none; background: transparent; color: #8b9dc0; cursor: pointer; }
     .switch-btn.active { background: #2563eb; color: white; }
     
-    .time-btn { background: transparent; border: none; color: #8b9dc0; font-size: 0.68rem; cursor: pointer; padding: 3px 5px; border-radius: 8px; }
+    .time-btn { background: transparent; border: none; color: #8b9dc0; font-size: 0.65rem; cursor: pointer; padding: 2px 5px; border-radius: 6px; }
     .time-btn.active { background: #2563eb; color: white; }
     
-    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: #0b0f1a; }
     ::-webkit-scrollbar-thumb { background: #2c3f5e; border-radius: 10px; }
   </style>
@@ -128,91 +124,98 @@
   <!-- PANEL IZQUIERDO -->
   <div class="left-panel">
 
-    <div class="card flex flex-wrap justify-between items-center py-1.5 px-3 border-l-4 border-l-blue-500 gap-2">
-      <div>
-        <h1 class="text-sm sm:text-base font-bold text-sky-400 tracking-wide uppercase">⚡ Simulación Circuito RC Modular</h1>
-        <p class="text-xs text-slate-400"><strong>Autores:</strong> Salamanca Hernández, L. A. - Fontalvo Orozco, J. J</p>
+    <!-- ENCABEZADO COMPACTO -->
+    <div class="card flex justify-between items-center py-1.5 px-2.5 border-l-4 border-l-blue-500 gap-2">
+      <div class="min-w-0">
+        <h1 class="text-xs sm:text-sm font-bold text-sky-400 tracking-wide uppercase truncate">⚡ Simulación Circuito RC Modular</h1>
+        <p class="text-[11px] text-slate-400 truncate"><strong>Autores:</strong> Salamanca Hernández, L. A. - Fontalvo Orozco, J. J</p>
       </div>
-      <div class="flex flex-wrap gap-1">
-        <button class="btn btn-primary text-xs" onclick="setPreset('guia')">🎯 Guía 8</button>
-        <button class="btn btn-warning text-xs" onclick="setPreset('desfibrilador')">⚡ Desfibrilador</button>
-      </div>
-    </div>
-
-    <!-- BARRA DE HERRAMIENTAS: AGREGAR COMPONENTES, CABLEADO Y SIMULACIÓN -->
-    <div class="card flex flex-wrap items-center justify-between gap-1.5">
-      <div class="flex flex-wrap gap-1 items-center">
-        <button class="btn" id="wireModeBtn" onclick="toggleWireMode()">🧵 Cable: OFF</button>
-        <button class="btn" onclick="undoLastWire()" title="Borrar el último cable o cancelar cable pendiente">↩️ Cable</button>
-        <button class="btn btn-purple" onclick="addComponent('resistor')" title="Agregar otra resistencia">➕ R</button>
-        <button class="btn btn-purple" onclick="addComponent('capacitor')" title="Agregar otro capacitor">➕ C</button>
-        <button class="btn btn-purple" onclick="addComponent('led')" title="Agregar LED indicador">➕ LED</button>
-        <button class="btn btn-danger hidden" id="deleteCompBtn" onclick="deleteSelectedComponent()" title="Eliminar componente seleccionado">🗑️ Borrar</button>
-        <button class="btn" onclick="startFromScratch()" title="Empezar desde cero con guía">🧹 Cero</button>
-        <button class="btn" onclick="openForAmmeter()" title="Abrir circuito R-C para medir corriente">✂️ Abrir</button>
-        <button class="btn" id="meterModeBtn" onclick="toggleMeterMode()">📟 V DC</button>
-        <button class="btn" onclick="autoBuildCircuit()" title="Armar circuito base">⚡ Armar</button>
-        <button class="btn" id="resetBtn">🔄</button>
-        <button class="btn" id="csvBtn">📥 CSV</button>
-      </div>
-      <div class="flex gap-1 items-center">
-        <span class="text-xs text-slate-400">Vel:</span>
-        <button class="time-btn" data-speed="0.001">0.001x</button>
-        <button class="time-btn" data-speed="0.1">0.1x</button>
-        <button class="time-btn active" data-speed="1">1x</button>
-        <button class="time-btn" data-speed="10">10x</button>
-        <button class="time-btn" data-speed="60">60x</button>
-        <button class="btn btn-success ml-1" id="playBtn">▶ Iniciar</button>
+      <div class="flex gap-1 shrink-0">
+        <button class="btn btn-primary" onclick="setPreset('guia')">🎯 Guía 8</button>
+        <button class="btn btn-warning" onclick="setPreset('desfibrilador')">⚡ Desfib.</button>
       </div>
     </div>
 
-    <!-- MESA DE LABORATORIO INTERACTIVA CON GUÍA FLOTANTE PASO A PASO -->
+    <!-- BARRA DE HERRAMIENTAS LIMPIA (CONTROLES PRINCIPALES + CAJÓN DESPLEGABLE) -->
+    <div class="card flex flex-col gap-1.5">
+      <div class="flex items-center justify-between gap-1">
+        <div class="flex items-center gap-1 overflow-x-auto">
+          <button class="btn" id="wireModeBtn" onclick="toggleWireMode()">🧵 Cable: OFF</button>
+          <button class="btn" onclick="undoLastWire()" title="Deshacer último cable">↩️</button>
+          <button class="btn" onclick="autoBuildCircuit()" title="Armar circuito automático">⚡ Armar</button>
+          <button class="btn" id="toggleToolsBtn" onclick="toggleExtraTools()">🧰 Más ▾</button>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button class="btn btn-success" id="playBtn">▶ Iniciar</button>
+          <button class="btn" id="resetBtn" title="Reiniciar tiempo">🔄</button>
+        </div>
+      </div>
+
+      <!-- CAJÓN DESPLEGABLE DE PIEZAS Y UTILIDADES (OCULTO POR DEFECTO PARA NO SOBRECARGAR) -->
+      <div id="extraToolsDrawer" class="hidden flex flex-wrap items-center justify-between gap-1 pt-1 border-t border-slate-800">
+        <div class="flex flex-wrap gap-1 items-center">
+          <button class="btn btn-purple" onclick="addComponent('resistor')">➕ R</button>
+          <button class="btn btn-purple" onclick="addComponent('capacitor')">➕ C</button>
+          <button class="btn btn-purple" onclick="addComponent('led')">➕ LED</button>
+          <button class="btn btn-danger hidden" id="deleteCompBtn" onclick="deleteSelectedComponent()">🗑️ Pieza</button>
+          <button class="btn" onclick="openForAmmeter()">✂️ Abrir</button>
+          <button class="btn" id="meterModeBtn" onclick="toggleMeterMode()">📟 V DC</button>
+          <button class="btn" onclick="startFromScratch()">🧹 Cero</button>
+          <button class="btn" id="csvBtn">📥 CSV</button>
+        </div>
+        <div class="flex gap-0.5 items-center">
+          <span class="text-[10px] text-slate-400 mr-0.5">Vel:</span>
+          <button class="time-btn" data-speed="0.001">0.001x</button>
+          <button class="time-btn" data-speed="0.1">0.1x</button>
+          <button class="time-btn active" data-speed="1">1x</button>
+          <button class="time-btn" data-speed="10">10x</button>
+          <button class="time-btn" data-speed="60">60x</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESA DE LABORATORIO INTERACTIVA -->
     <div class="canvas-wrapper">
       <canvas id="circuitCanvas"></canvas>
 
-      <button class="help-circle-btn" onclick="restartTutorial()" title="Activar guía paso a paso">?</button>
+      <button class="help-circle-btn" onclick="restartTutorial()" title="Guía paso a paso">?</button>
 
       <div class="tutorial-toast" id="tutorialToast">
-        <div class="tutorial-title" id="tutTitle">Paso 1: Inserta el Pulsador</div>
-        <div class="tutorial-desc" id="tutDesc">Arrastra el pulsador cuadrado desde abajo hacia la zona iluminada de la protoboard.</div>
+        <div class="tutorial-title" id="tutTitle">Paso 1: Inserta el Conmutador</div>
+        <div class="tutorial-desc" id="tutDesc">Arrastra el switch hacia la zona iluminada de la protoboard.</div>
         <div class="tutorial-actions">
-          <span class="tutorial-step-counter" id="tutCounter">Paso 1 de 15</span>
-          <button class="tutorial-skip-btn" onclick="skipTutorial()">Saltar</button>
+          <span class="tutorial-step-counter" id="tutCounter">1 / 15</span>
+          <button class="tutorial-skip-btn" onclick="skipTutorial()">Ocultar</button>
         </div>
       </div>
     </div>
 
-    <!-- CONFIGURACIÓN DE PARÁMETROS + INSPECTOR DE PIEZA SELECCIONADA -->
-    <div class="card flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center gap-1.5">
-        <span class="text-xs text-slate-400">Switch:</span>
-        <div class="switch-group">
-          <button class="switch-btn active" id="btnStateCharge" data-state="charge">Carga</button>
-          <button class="switch-btn" id="btnStateDischarge" data-state="discharge">Descarga</button>
-          <button class="switch-btn" id="btnStateOpen" data-state="open">Abierto</button>
-        </div>
+    <!-- SWITCH E INSPECTOR EN UNA SOLA FILA COMPACTA -->
+    <div class="card flex flex-wrap justify-between items-center gap-1.5">
+      <div class="switch-group">
+        <button class="switch-btn active" id="btnStateCharge" data-state="charge">Carga</button>
+        <button class="switch-btn" id="btnStateDischarge" data-state="discharge">Descarga</button>
+        <button class="switch-btn" id="btnStateOpen" data-state="open">Abierto</button>
       </div>
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span class="text-xs text-sky-300 font-semibold" id="inspectorLabel">R₁:</span>
+      <div class="flex items-center gap-1">
+        <span class="text-xs text-sky-300 font-semibold" id="inspectorLabel">R1:</span>
         <input type="number" id="inSelectedVal" value="470000" step="1000">
-        <span class="text-xs text-slate-400" id="inspectorUnit">Ω</span>
-        <span class="text-xs text-slate-400 ml-2">V₀:</span>
-        <input type="number" id="inV" value="10" step="1"><span class="text-xs text-slate-400">V</span>
+        <span class="text-[11px] text-slate-400" id="inspectorUnit">Ω</span>
+        <span class="text-[11px] text-slate-400 ml-1">V₀:</span>
+        <input type="number" id="inV" value="10" step="1"><span class="text-[11px] text-slate-400">V</span>
       </div>
     </div>
 
-    <!-- MÉTRICAS (CON R_eq Y C_eq DINÁMICOS) -->
+    <!-- MÉTRICAS COMPACTAS (3x2) -->
     <div class="card stat-grid">
       <div class="stat-item"><div class="stat-label">V<sub>C</sub></div><div class="stat-value" id="valVc">0.00 V</div></div>
       <div class="stat-item"><div class="stat-label">I (Total)</div><div class="stat-value" id="valI">0.00 µA</div></div>
       <div class="stat-item"><div class="stat-label">Q</div><div class="stat-value" id="valQ">0.00 µC</div></div>
       <div class="stat-item"><div class="stat-label">E</div><div class="stat-value" id="valE">0.00 mJ</div></div>
-      <div class="stat-item"><div class="stat-label">&tau; = R<sub>eq</sub>·C<sub>eq</sub></div><div class="stat-value" id="valTau">0.00 s</div></div>
-      <div class="stat-item"><div class="stat-label">t (Tiempo)</div><div class="stat-value" id="valT">0.0 s (0.00 min)</div></div>
+      <div class="stat-item"><div class="stat-label">&tau; = R·C</div><div class="stat-value" id="valTau">103.4 s</div></div>
+      <div class="stat-item"><div class="stat-label">t (Tiempo)</div><div class="stat-value" id="valT">0.0 s</div></div>
     </div>
-    <div class="card text-center text-xs text-slate-400" id="analysisText">
-      Cargando laboratorio modular...
-    </div>
+    <div class="hidden" id="analysisText"></div>
   </div>
 
   <!-- PANEL DERECHO CON LAS 4 GRÁFICAS -->
@@ -239,7 +242,14 @@
 <script>
   const canvas = document.getElementById('circuitCanvas');
   const ctx = canvas.getContext('2d');
-  let width = 0, height = 0;
+  let width = 0, height = 0, dpr = 1;
+
+  function toggleExtraTools() {
+    const drawer = document.getElementById('extraToolsDrawer');
+    const btn = document.getElementById('toggleToolsBtn');
+    const isHidden = drawer.classList.toggle('hidden');
+    btn.textContent = isHidden ? '🧰 Más ▾' : '🧰 Menos ▴';
+  }
 
   let sim = {
     t: 0, vc: 0, i: 0, q: 0, e: 0,
@@ -253,9 +263,9 @@
   // ================= ESTADO DEL LABORATORIO MODULAR =================
   let baseItems = {
     protoboard: { id: 'protoboard', x: 0, y: 0, w: 0, h: 0 },
-    battery:    { id: 'battery',    x: 0, y: 0, w: 48, h: 95 },
+    battery:    { id: 'battery',    x: 0, y: 0, w: 46, h: 90 },
     switchComp: { id: 'switchComp', x: 0, y: 0, w: 34, h: 36 },
-    multimeter: { id: 'multimeter', x: 0, y: 0, w: 135, h: 110 }
+    multimeter: { id: 'multimeter', x: 0, y: 0, w: 124, h: 98 }
   };
 
   let components = [];
@@ -263,11 +273,12 @@
   let selectedCompId = null;
 
   let wires = [];
-  const wireColors = ['#dc2626', '#1e293b', '#16a34a', '#0d9488', '#f97316', '#eab308', '#3b82f6', '#a855f7'];
+  const wireColors = ['#ef4444', '#38bdf8', '#22c55e', '#2dd4bf', '#f97316', '#eab308', '#60a5fa', '#c084fc'];
   let wireColorIdx = 0;
 
   let wireMode = false;
   let pendingWireStart = null;
+  let wirePreviewPos = null;
   let lastTapTime = 0;
   let lastTapPos = { x: 0, y: 0 };
   let meterMode = 'V';
@@ -290,9 +301,9 @@
     const id = fixedId || `${type}_${idx}_${Date.now().toString().slice(-3)}`;
 
     if (type === 'resistor') {
-      return { id, type, label: `R${idx}`, value: customValue !== null ? customValue : 470000, x, y, w: 56, h: 20 };
+      return { id, type, label: `R${idx}`, value: customValue !== null ? customValue : 470000, x, y, w: 54, h: 20 };
     } else if (type === 'capacitor') {
-      return { id, type, label: `C${idx}`, value: customValue !== null ? customValue : 220, x, y, w: 30, h: 42 };
+      return { id, type, label: `C${idx}`, value: customValue !== null ? customValue : 220, x, y, w: 28, h: 40 };
     } else if (type === 'led') {
       return { id, type, label: `LED${idx}`, value: 2.0, color: '#ef4444', x, y, w: 24, h: 32 };
     }
@@ -385,11 +396,8 @@
 
   // ================= SOLUCIONADOR EQUIVALENTE DE RED (CON INTERRUPTOR SPDT 3 VÍAS) =================
   function getSwitchActiveEdges() {
-    if (sim.switchState === 'charge') {
-      return [['sw_in', 'sw_out']];
-    } else if (sim.switchState === 'discharge') {
-      return [['sw_gnd', 'sw_out']];
-    }
+    if (sim.switchState === 'charge') return [['sw_in', 'sw_out']];
+    if (sim.switchState === 'discharge') return [['sw_gnd', 'sw_out']];
     return [];
   }
 
@@ -570,22 +578,22 @@
 
   const tutorialSteps = [
     {
-      title: 'Paso 1: Inserta el Conmutador (Switch SPDT)',
-      desc: 'Arrastra el conmutador desde abajo hacia la zona iluminada de la protoboard.',
+      title: '1. Inserta el Switch SPDT',
+      desc: 'Arrastra el switch a la zona iluminada de la protoboard.',
       highlightItem: 'switchComp',
       targetZone: () => {
         const pb = baseItems.protoboard;
-        return { x: pb.x + pb.w * 0.14, y: pb.y + pb.h * 0.18, w: 48, h: 46 };
+        return { x: pb.x + pb.w * 0.14, y: pb.y + pb.h * 0.18, w: 46, h: 44 };
       },
       check: () => isInsideProtoboard(baseItems.switchComp)
     },
     {
-      title: 'Paso 2: Inserta la Resistencia R₁',
-      desc: 'Arrastra la resistencia hacia la protoboard (zona iluminada en amarillo).',
+      title: '2. Inserta la Resistencia R1',
+      desc: 'Arrastra R1 hacia la protoboard (zona amarilla).',
       highlightItem: 'res_main',
       targetZone: () => {
         const pb = baseItems.protoboard;
-        return { x: pb.x + pb.w * 0.40, y: pb.y + pb.h * 0.52, w: 72, h: 36 };
+        return { x: pb.x + pb.w * 0.40, y: pb.y + pb.h * 0.52, w: 68, h: 34 };
       },
       check: () => {
         const r = components.find(c => c.id === 'res_main');
@@ -593,12 +601,12 @@
       }
     },
     {
-      title: 'Paso 3: Inserta el Capacitor C₁',
-      desc: 'Arrastra el capacitor cilíndrico hacia la parte derecha de la protoboard.',
+      title: '3. Inserta el Capacitor C1',
+      desc: 'Arrastra C1 hacia la derecha de la protoboard.',
       highlightItem: 'cap_main',
       targetZone: () => {
         const pb = baseItems.protoboard;
-        return { x: pb.x + pb.w * 0.72, y: pb.y + pb.h * 0.32, w: 46, h: 56 };
+        return { x: pb.x + pb.w * 0.72, y: pb.y + pb.h * 0.32, w: 44, h: 52 };
       },
       check: () => {
         const c = components.find(c => c.id === 'cap_main');
@@ -606,57 +614,57 @@
       }
     },
     {
-      title: 'Paso 4: Conecta el polo Positivo (+)',
-      desc: 'Toca el pin rojo de la Batería (+) y luego el pin del Riel + de la protoboard.',
+      title: '4. Conecta Batería (+)',
+      desc: 'Toca el pin rojo de la Batería y luego el Riel +.',
       autoWireMode: true,
       highlightPins: ['bat_pos', 'pb_pos'],
       check: () => hasWireBetween('bat_pos', 'pb_pos')
     },
     {
-      title: 'Paso 5: Conecta el polo Negativo (- / GND)',
-      desc: 'Toca el pin azul de la Batería (-) y luego el pin del Riel - de la protoboard.',
+      title: '5. Conecta Batería (-)',
+      desc: 'Toca el pin azul de la Batería y luego el Riel -.',
       autoWireMode: true,
       highlightPins: ['bat_neg', 'pb_neg'],
       check: () => hasWireBetween('bat_neg', 'pb_neg')
     },
     {
-      title: 'Paso 6: Conecta el pin de Carga (+) al Switch',
-      desc: 'Conecta el Riel + de la protoboard con el pin superior izquierdo (Carga) del Switch.',
+      title: '6. Switch a Carga (+)',
+      desc: 'Une el Riel + con el pin superior izq. del Switch.',
       autoWireMode: true,
       highlightPins: ['pb_pos', 'sw_in'],
       check: () => hasWireBetween('pb_pos', 'sw_in')
     },
     {
-      title: 'Paso 7: Conecta el pin de Descarga (-) al Switch',
-      desc: 'Conecta el Riel - de la protoboard con el pin inferior izquierdo (Descarga) del Switch para cerrar la descarga.',
+      title: '7. Switch a Descarga (-)',
+      desc: 'Une el Riel - con el pin inferior izq. del Switch.',
       autoWireMode: true,
       highlightPins: ['pb_neg', 'sw_gnd'],
       check: () => hasWireBetween('pb_neg', 'sw_gnd')
     },
     {
-      title: 'Paso 8: Conecta el Switch a la Resistencia',
-      desc: 'Toca el pin común derecho del Switch y conéctalo con el Pin 1 de R₁.',
+      title: '8. Switch a Resistencia',
+      desc: 'Une el pin derecho del Switch con Pin 1 de R1.',
       autoWireMode: true,
       highlightPins: ['sw_out', 'res_main_1'],
       check: () => hasWireBetween('sw_out', 'res_main_1')
     },
     {
-      title: 'Paso 9: Conecta la Resistencia al Capacitor',
-      desc: 'Une el Pin 2 de R₁ con la pata positiva (+) izquierda de C₁.',
+      title: '9. Resistencia a Capacitor',
+      desc: 'Une Pin 2 de R1 con la pata (+) izq. de C1.',
       autoWireMode: true,
       highlightPins: ['res_main_2', 'cap_main_1'],
       check: () => hasWireBetween('res_main_2', 'cap_main_1')
     },
     {
-      title: 'Paso 10: Cierra el circuito a Tierra (-)',
-      desc: 'Une la pata negativa (-) derecha de C₁ con el Riel - de la protoboard.',
+      title: '10. Cierra a Tierra (-)',
+      desc: 'Une la pata (-) der. de C1 con el Riel -.',
       autoWireMode: true,
       highlightPins: ['cap_main_2', 'pb_neg'],
       check: () => hasWireBetween('cap_main_2', 'pb_neg')
     },
     {
-      title: 'Paso 11: Mide el Voltaje (Voltímetro)',
-      desc: 'Arrastra la punta roja a C₁ (+) izquierda y la punta negra a C₁ (-) derecha para medir +Vc.',
+      title: '11. Mide Voltaje (V DC)',
+      desc: 'Pon punta roja en C1 (+) y negra en C1 (-).',
       autoWireMode: false,
       highlightPins: ['cap_main_1', 'cap_main_2'],
       check: () => {
@@ -666,29 +674,29 @@
       }
     },
     {
-      title: 'Paso 12: Carga y luego Descarga el Capacitor',
-      desc: 'Pulsa "▶ Iniciar" para cargar. Cuando cargue, cambia el Switch a "Descarga" para ver cómo baja Vc.',
+      title: '12. Carga y Descarga',
+      desc: 'Pulsa "▶ Iniciar" y luego prueba el Switch en "Descarga".',
       autoWireMode: false,
       highlightPins: [],
       check: () => sim.running
     },
     {
-      title: 'Paso 13: Abre el circuito para el Amperímetro',
-      desc: 'Para medir corriente se abre el circuito: haz doble toque en el cable entre R₁ Pin 2 y C₁ (+) o pulsa "✂️ Abrir".',
+      title: '13. Abre para Amperímetro',
+      desc: 'Doble toque en el cable R1-C1 o pulsa "🧰 Más → ✂️ Abrir".',
       autoWireMode: false,
       highlightPins: ['res_main_2', 'cap_main_1'],
       check: () => !hasWireBetween('res_main_2', 'cap_main_1')
     },
     {
-      title: 'Paso 14: Cambia el multímetro a Amperímetro',
-      desc: 'Pulsa el botón amarillo "V/mA" del multímetro (o "📟 V DC") para ponerlo en modo Amperímetro.',
+      title: '14. Modo Amperímetro',
+      desc: 'Toca el botón amarillo "V/mA" del multímetro.',
       autoWireMode: false,
       highlightItem: 'multimeter',
       check: () => meterMode === 'A'
     },
     {
-      title: 'Paso 15: Conecta el Amperímetro en Serie',
-      desc: 'Conecta la punta roja en R₁ Pin 2 y la punta negra en C₁ (+) para cerrar el lazo y medir la corriente.',
+      title: '15. Amperímetro en Serie',
+      desc: 'Punta roja en R1 Pin 2 y punta negra en C1 (+).',
       autoWireMode: false,
       highlightPins: ['res_main_2', 'cap_main_1'],
       check: () => {
@@ -734,7 +742,7 @@
     toast.classList.remove('hidden');
     document.getElementById('tutTitle').textContent = step.title;
     document.getElementById('tutDesc').textContent = step.desc;
-    document.getElementById('tutCounter').textContent = `Paso ${currentStep + 1} de ${tutorialSteps.length}`;
+    document.getElementById('tutCounter').textContent = `${currentStep + 1} / ${tutorialSteps.length}`;
   }
 
   function skipTutorial() {
@@ -764,9 +772,9 @@
       { itemId: 'protoboard', pinId: 'pb_pos', name: 'Riel + Protoboard', x: pb.x + pb.w * 0.12, y: pb.y + pb.h * 0.11, color: '#ef4444' },
       { itemId: 'protoboard', pinId: 'pb_neg', name: 'Riel - Protoboard', x: pb.x + pb.w * 0.14, y: pb.y + pb.h * 0.89, color: '#3b82f6' },
 
-      { itemId: 'switchComp', pinId: 'sw_in',  name: 'Switch Terminal + (Carga)',    x: sw.x - 3, y: sw.y + 8,          color: '#22c55e' },
-      { itemId: 'switchComp', pinId: 'sw_gnd', name: 'Switch Terminal - (Descarga)', x: sw.x - 3, y: sw.y + sw.h - 8,   color: '#3b82f6' },
-      { itemId: 'switchComp', pinId: 'sw_out', name: 'Switch Común (Salida)',        x: sw.x + sw.w + 3, y: sw.y + sw.h * 0.5, color: '#f59e0b' }
+      { itemId: 'switchComp', pinId: 'sw_in',  name: 'Switch Carga (+)',    x: sw.x - 3, y: sw.y + 8,          color: '#22c55e' },
+      { itemId: 'switchComp', pinId: 'sw_gnd', name: 'Switch Descarga (-)', x: sw.x - 3, y: sw.y + sw.h - 8,   color: '#3b82f6' },
+      { itemId: 'switchComp', pinId: 'sw_out', name: 'Switch Común',        x: sw.x + sw.w + 3, y: sw.y + sw.h * 0.5, color: '#f59e0b' }
     ];
 
     components.forEach(c => {
@@ -777,8 +785,8 @@
         pins.push({ itemId: c.id, pinId: `${c.id}_1`, name: `${c.label} +`, x: c.x + c.w * 0.32, y: c.y + c.h + 6, color: '#10b981' });
         pins.push({ itemId: c.id, pinId: `${c.id}_2`, name: `${c.label} -`, x: c.x + c.w * 0.68, y: c.y + c.h + 6, color: '#3b82f6' });
       } else if (c.type === 'led') {
-        pins.push({ itemId: c.id, pinId: `${c.id}_1`, name: `${c.label} Ánodo (+)`, x: c.x + c.w * 0.32, y: c.y + c.h + 6, color: '#ef4444' });
-        pins.push({ itemId: c.id, pinId: `${c.id}_2`, name: `${c.label} Cátodo (-)`, x: c.x + c.w * 0.68, y: c.y + c.h + 6, color: '#3b82f6' });
+        pins.push({ itemId: c.id, pinId: `${c.id}_1`, name: `${c.label} +`, x: c.x + c.w * 0.32, y: c.y + c.h + 6, color: '#ef4444' });
+        pins.push({ itemId: c.id, pinId: `${c.id}_2`, name: `${c.label} -`, x: c.x + c.w * 0.68, y: c.y + c.h + 6, color: '#3b82f6' });
       }
     });
 
@@ -833,21 +841,22 @@
 
     wires = [];
     pendingWireStart = null;
+    wirePreviewPos = null;
     compCounter = { resistor: 0, capacitor: 0, led: 0 };
 
     const pb = baseItems.protoboard;
     pb.w = Math.min(width * 0.72, 460);
-    pb.h = Math.min(height * 0.45, 165);
+    pb.h = Math.min(height * 0.45, 162);
     pb.x = width * 0.25;
-    pb.y = height * 0.04;
+    pb.y = height * 0.09;
 
     const bat = baseItems.battery;
-    bat.w = Math.min(46, width * 0.13);
-    bat.h = Math.min(88, height * 0.28);
+    bat.w = Math.min(44, width * 0.12);
+    bat.h = Math.min(84, height * 0.26);
     bat.x = width * 0.03;
     bat.y = pb.y + 12;
 
-    const trayY = pb.y + pb.h + 16;
+    const trayY = pb.y + pb.h + 14;
     baseItems.switchComp.x = width * 0.04;
     baseItems.switchComp.y = trayY;
 
@@ -858,18 +867,18 @@
     selectComponent('res_main');
 
     const mm = baseItems.multimeter;
-    mm.w = Math.min(130, width * 0.34);
-    mm.h = Math.min(102, height * 0.30);
-    mm.x = width - mm.w - 10;
+    mm.w = Math.min(122, width * 0.33);
+    mm.h = Math.min(96, height * 0.28);
+    mm.x = width - mm.w - 8;
     mm.y = pb.y + pb.h + 10;
 
     probes.red.pinRef = null;
-    probes.red.x = mm.x - 16;
-    probes.red.y = mm.y + 18;
+    probes.red.x = mm.x - 14;
+    probes.red.y = mm.y + 16;
 
     probes.black.pinRef = null;
-    probes.black.x = mm.x - 32;
-    probes.black.y = mm.y + 28;
+    probes.black.x = mm.x - 28;
+    probes.black.y = mm.y + 26;
 
     setMeterMode('V');
     recalcNetworkEquivalents();
@@ -886,40 +895,40 @@
     compCounter = { resistor: 0, capacitor: 0, led: 0 };
     const pb = baseItems.protoboard;
     pb.w = Math.min(width * 0.72, 460);
-    pb.h = Math.min(height * 0.48, 175);
+    pb.h = Math.min(height * 0.46, 168);
     pb.x = width * 0.25;
-    pb.y = height * 0.05;
+    pb.y = height * 0.09;
 
     const bat = baseItems.battery;
-    bat.w = Math.min(48, width * 0.13);
-    bat.h = Math.min(92, height * 0.30);
+    bat.w = Math.min(46, width * 0.12);
+    bat.h = Math.min(88, height * 0.28);
     bat.x = width * 0.03;
-    bat.y = pb.y + pb.h * 0.30;
+    bat.y = pb.y + pb.h * 0.25;
 
     const sw = baseItems.switchComp;
     sw.x = pb.x + pb.w * 0.18;
-    sw.y = pb.y + pb.h * 0.26;
+    sw.y = pb.y + pb.h * 0.24;
 
     components = [
-      createComponentObj('resistor', pb.x + pb.w * 0.45, pb.y + pb.h * 0.58, 470000, 'res_main'),
-      createComponentObj('capacitor', pb.x + pb.w * 0.76, pb.y + pb.h * 0.36, 220, 'cap_main')
+      createComponentObj('resistor', pb.x + pb.w * 0.45, pb.y + pb.h * 0.56, 470000, 'res_main'),
+      createComponentObj('capacitor', pb.x + pb.w * 0.76, pb.y + pb.h * 0.34, 220, 'cap_main')
     ];
     selectComponent('res_main');
 
     const mm = baseItems.multimeter;
-    mm.w = Math.min(135, width * 0.35);
-    mm.h = Math.min(108, height * 0.32);
-    mm.x = width - mm.w - 10;
+    mm.w = Math.min(124, width * 0.33);
+    mm.h = Math.min(98, height * 0.28);
+    mm.x = width - mm.w - 8;
     mm.y = height - mm.h - 8;
 
     wires = [
-      { from: { pinId: 'bat_pos' },    to: { pinId: 'pb_pos' },     color: '#dc2626' },
-      { from: { pinId: 'bat_neg' },    to: { pinId: 'pb_neg' },     color: '#1e293b' },
-      { from: { pinId: 'pb_pos' },     to: { pinId: 'sw_in' },      color: '#16a34a' },
-      { from: { pinId: 'pb_neg' },     to: { pinId: 'sw_gnd' },     color: '#2563eb' },
-      { from: { pinId: 'sw_out' },     to: { pinId: 'res_main_1' }, color: '#0d9488' },
+      { from: { pinId: 'bat_pos' },    to: { pinId: 'pb_pos' },     color: '#ef4444' },
+      { from: { pinId: 'bat_neg' },    to: { pinId: 'pb_neg' },     color: '#38bdf8' },
+      { from: { pinId: 'pb_pos' },     to: { pinId: 'sw_in' },      color: '#22c55e' },
+      { from: { pinId: 'pb_neg' },     to: { pinId: 'sw_gnd' },     color: '#60a5fa' },
+      { from: { pinId: 'sw_out' },     to: { pinId: 'res_main_1' }, color: '#2dd4bf' },
       { from: { pinId: 'res_main_2' }, to: { pinId: 'cap_main_1' }, color: '#f97316' },
-      { from: { pinId: 'cap_main_2' }, to: { pinId: 'pb_neg' },     color: '#1e293b' }
+      { from: { pinId: 'cap_main_2' }, to: { pinId: 'pb_neg' },     color: '#eab308' }
     ];
 
     setMeterMode('V');
@@ -951,7 +960,7 @@
     meterMode = mode;
     const btn = document.getElementById('meterModeBtn');
     if (mode === 'A') {
-      btn.textContent = '📟 Amperímetro';
+      btn.textContent = '📟 Amper.';
       btn.classList.add('btn-warning');
     } else {
       btn.textContent = '📟 V DC';
@@ -981,8 +990,10 @@
     const wrapper = canvas.parentElement;
     width = wrapper.clientWidth;
     height = wrapper.clientHeight;
-    canvas.width = width;
-    canvas.height = height;
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (!isInitialized && width > 0 && height > 0) {
       startFromScratch();
@@ -1005,17 +1016,18 @@
     return [palette[d1], palette[d2], palette[mult]];
   }
 
-  function drawCurvedWire(x1, y1, x2, y2, color, thickness = 3) {
+  function drawCurvedWire(x1, y1, x2, y2, color, thickness = 3.5, isPreview = false) {
     const midX = (x1 + x2) / 2;
     const arcHeight = Math.min(35, Math.hypot(x2 - x1, y2 - y1) * 0.25 + 12);
     const midY = Math.min(y1, y2) - arcHeight;
 
     ctx.save();
+    if (isPreview) ctx.setLineDash([6, 4]);
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.quadraticCurveTo(midX, midY, x2, y2);
-    ctx.strokeStyle = 'rgba(0,0,0,0.45)';
-    ctx.lineWidth = thickness + 2;
+    ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+    ctx.lineWidth = thickness + 2.2;
     ctx.lineCap = 'round';
     ctx.stroke();
 
@@ -1027,9 +1039,10 @@
     ctx.lineCap = 'round';
     ctx.stroke();
 
-    ctx.fillStyle = '#e2e8f0';
-    ctx.beginPath(); ctx.arc(x1, y1, 2.3, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(x2, y2, 2.3, 0, Math.PI*2); ctx.fill();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#f8fafc';
+    ctx.beginPath(); ctx.arc(x1, y1, 3, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x2, y2, 3, 0, Math.PI*2); ctx.fill();
     ctx.restore();
   }
 
@@ -1048,6 +1061,7 @@
 
   function draw() {
     if (width === 0 || height === 0) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     syncProbesToPins();
     ctx.clearRect(0, 0, width, height);
 
@@ -1170,7 +1184,7 @@
     ctx.fillText(swLabel, sw.x + sw.w/2, sw.y - 4);
     ctx.restore();
 
-    // 5. COMPONENTES DINÁMICOS (Resistencias, Capacitores, LEDs)
+    // 5. COMPONENTES DINÁMICOS
     components.forEach(c => {
       if ((activeStep && activeStep.highlightItem === c.id) || selectedCompId === c.id) {
         drawHighlightBox(c.x, c.y, c.w, c.h, selectedCompId === c.id ? '#38bdf8' : '#facc15');
@@ -1257,12 +1271,19 @@
       }
     });
 
-    // 6. CABLES JUMPER CONECTADOS
+    // 6. CABLES JUMPER CONECTADOS + VISTA PREVIA EN TIEMPO REAL
     wires.forEach(w => {
       const p1 = resolvePoint(w.from);
       const p2 = resolvePoint(w.to);
-      drawCurvedWire(p1.x, p1.y, p2.x, p2.y, w.color, 3);
+      drawCurvedWire(p1.x, p1.y, p2.x, p2.y, w.color, 3.6, false);
     });
+
+    if (pendingWireStart) {
+      const pStart = resolvePoint(pendingWireStart);
+      const targetPos = wirePreviewPos || { x: pStart.x + 22, y: pStart.y - 22 };
+      const previewColor = wireColors[wireColorIdx % wireColors.length];
+      drawCurvedWire(pStart.x, pStart.y, targetPos.x, targetPos.y, previewColor, 3.2, true);
+    }
 
     // 7. PINES DE CONEXIÓN
     const allPins = getAllPins();
@@ -1270,23 +1291,24 @@
 
     allPins.forEach(pin => {
       const isHighlighted = highlightedPinIds.includes(pin.pinId);
+      const isPendingStart = pendingWireStart && pendingWireStart.pinId === pin.pinId;
       ctx.save();
-      if (isHighlighted) {
+      if (isHighlighted || isPendingStart) {
         ctx.beginPath();
-        ctx.arc(pin.x, pin.y, 11, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(250, 204, 21, 0.32)';
+        ctx.arc(pin.x, pin.y, 12, 0, Math.PI * 2);
+        ctx.fillStyle = isPendingStart ? 'rgba(45, 212, 191, 0.45)' : 'rgba(250, 204, 21, 0.32)';
         ctx.fill();
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = isPendingStart ? '#2dd4bf' : '#facc15';
+        ctx.lineWidth = 2.2;
         ctx.stroke();
       }
 
       ctx.beginPath();
-      ctx.arc(pin.x, pin.y, wireMode ? 6 : 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = wireMode ? 'rgba(45, 212, 191, 0.4)' : 'rgba(255, 255, 255, 0.28)';
+      ctx.arc(pin.x, pin.y, wireMode ? 6.5 : 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = wireMode ? 'rgba(45, 212, 191, 0.45)' : 'rgba(255, 255, 255, 0.28)';
       ctx.fill();
-      ctx.strokeStyle = (pendingWireStart && pendingWireStart.pinId === pin.pinId) ? '#facc15' : pin.color;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = isPendingStart ? '#facc15' : pin.color;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
       ctx.restore();
     });
@@ -1305,14 +1327,14 @@
     ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.5; ctx.stroke();
 
     ctx.fillStyle = '#1e293b';
-    ctx.beginPath(); ctx.roundRect(mm.x + 7, mm.y + 7, mm.w - 14, mm.h - 12, 10); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(mm.x + 6, mm.y + 6, mm.w - 12, mm.h - 10, 10); ctx.fill();
 
-    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('AstroAI', mm.x + 13, mm.y + 18);
-    ctx.fillStyle = '#94a3b8'; ctx.font = '8px monospace'; ctx.textAlign = 'right';
-    ctx.fillText('AM33D', mm.x + mm.w - 13, mm.y + 18);
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 8.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('AstroAI', mm.x + 11, mm.y + 16);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '7.5px monospace'; ctx.textAlign = 'right';
+    ctx.fillText('AM33D', mm.x + mm.w - 11, mm.y + 16);
 
-    const lcdX = mm.x + 12, lcdY = mm.y + 23, lcdW = mm.w - 24, lcdH = mm.h * 0.44;
+    const lcdX = mm.x + 10, lcdY = mm.y + 21, lcdW = mm.w - 20, lcdH = mm.h * 0.44;
     ctx.fillStyle = meterMode === 'A' ? '#95a596' : '#8fa399';
     ctx.beginPath(); ctx.roundRect(lcdX, lcdY, lcdW, lcdH, 4); ctx.fill();
     ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.stroke();
@@ -1322,11 +1344,11 @@
     ctx.font = `bold ${Math.floor(lcdH * 0.56)}px monospace`;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillText(displayData.valueText, lcdX + lcdW - 7, lcdY + lcdH * 0.58);
-    ctx.font = 'bold 7.5px sans-serif';
-    ctx.fillText(displayData.unitText, lcdX + lcdW - 6, lcdY + 8);
+    ctx.fillText(displayData.valueText, lcdX + lcdW - 6, lcdY + lcdH * 0.60);
+    ctx.font = 'bold 7px sans-serif';
+    ctx.fillText(displayData.unitText, lcdX + lcdW - 5, lcdY + 7);
 
-    const btnY = lcdY + lcdH + 11;
+    const btnY = lcdY + lcdH + 10;
     ctx.fillStyle = meterMode === 'A' ? '#22c55e' : '#f59e0b';
     ctx.beginPath(); ctx.ellipse(mm.x + mm.w * 0.32, btnY, 11, 5.5, 0, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = '#0f172a'; ctx.font = 'bold 6.5px sans-serif'; ctx.textAlign = 'center';
@@ -1344,38 +1366,38 @@
 
     // 10. Indicador discreto de continuidad y equivalentes en esquina superior izquierda
     ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
-    ctx.beginPath(); ctx.roundRect(8, 8, 225, 20, 6); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(8, 8, 215, 19, 6); ctx.fill();
     ctx.fillStyle = isClosedLoop ? '#86efac' : '#fca5a5';
-    ctx.font = 'bold 8.5px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     const reqTxt = sim.req >= 1000 ? `${(sim.req/1000).toFixed(0)}kΩ` : `${sim.req.toFixed(0)}Ω`;
     const ceqTxt = `${(sim.ceq*1e6).toFixed(0)}µF`;
-    ctx.fillText(`${isClosedLoop ? '🟢 Cerrado' : '🔴 Abierto'} | Req:${reqTxt} Ceq:${ceqTxt}`, 13, 18);
+    ctx.fillText(`${isClosedLoop ? '🟢 Cerrado' : '🔴 Abierto'} | Req:${reqTxt} Ceq:${ceqTxt}`, 13, 17.5);
   }
 
   function drawProbe(probe, startX, startY) {
     const handleTopX = probe.x - 12;
-    const handleTopY = probe.y + 32;
+    const handleTopY = probe.y + 30;
 
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(startX, startY);
-    ctx.bezierCurveTo(startX - 25, startY + 15, handleTopX - 20, handleTopY + 25, handleTopX, handleTopY);
+    ctx.bezierCurveTo(startX - 22, startY + 14, handleTopX - 18, handleTopY + 22, handleTopX, handleTopY);
     ctx.strokeStyle = probe.color;
-    ctx.lineWidth = 3.2;
+    ctx.lineWidth = 3;
     ctx.stroke();
 
     ctx.beginPath();
     ctx.moveTo(probe.x, probe.y);
-    ctx.lineTo(probe.x - 5, probe.y + 13);
+    ctx.lineTo(probe.x - 5, probe.y + 12);
     ctx.strokeStyle = '#f8fafc';
     ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(probe.x - 5, probe.y + 13);
+    ctx.moveTo(probe.x - 5, probe.y + 12);
     ctx.lineTo(handleTopX, handleTopY);
     ctx.strokeStyle = probe.color;
-    ctx.lineWidth = 6.5;
+    ctx.lineWidth = 6;
     ctx.lineCap = 'round';
     ctx.stroke();
 
@@ -1393,6 +1415,7 @@
   function setWireMode(active, redraw = true) {
     wireMode = active;
     pendingWireStart = null;
+    wirePreviewPos = null;
     const btn = document.getElementById('wireModeBtn');
     if (wireMode) {
       btn.textContent = '🧵 Cable: ON';
@@ -1411,6 +1434,7 @@
   function undoLastWire() {
     if (pendingWireStart) {
       pendingWireStart = null;
+      wirePreviewPos = null;
       draw();
       return;
     }
@@ -1424,8 +1448,7 @@
     }
   }
 
-  // Busca si (mx, my) toca algún punto a lo largo de la curva Bézier de un cable
-  function findWireIndexAt(mx, my, tolerance = 14) {
+  function findWireIndexAt(mx, my, tolerance = 18) {
     for (let i = wires.length - 1; i >= 0; i--) {
       const p1 = resolvePoint(wires[i].from);
       const p2 = resolvePoint(wires[i].to);
@@ -1446,10 +1469,11 @@
   }
 
   function removeWireAt(mx, my) {
-    const idx = findWireIndexAt(mx, my, 15);
+    const idx = findWireIndexAt(mx, my, 18);
     if (idx !== -1) {
       wires.splice(idx, 1);
       pendingWireStart = null;
+      wirePreviewPos = null;
       recalcNetworkEquivalents();
       setAnchor();
       updateReadings();
@@ -1466,7 +1490,7 @@
     return { x: clientX - rect.left, y: clientY - rect.top };
   }
 
-  function findClosestPin(mx, my, maxRadius = 24) {
+  function findClosestPin(mx, my, maxRadius = 28) {
     const pins = getAllPins();
     let best = null;
     let bestDist = maxRadius;
@@ -1492,9 +1516,8 @@
     pointerStartPos = { x: mx, y: my };
     clickedSwitchCandidate = false;
 
-    // Detectar doble toque rápido (táctil o ratón) para borrar un cable en cualquier modo
     const now = performance.now();
-    if (now - lastTapTime < 320 && Math.hypot(mx - lastTapPos.x, my - lastTapPos.y) < 22) {
+    if (now - lastTapTime < 320 && Math.hypot(mx - lastTapPos.x, my - lastTapPos.y) < 24) {
       lastTapTime = 0;
       if (removeWireAt(mx, my)) return;
     }
@@ -1502,17 +1525,18 @@
     lastTapPos = { x: mx, y: my };
 
     if (wireMode) {
-      const clickedPin = findClosestPin(mx, my, 26);
+      const clickedPin = findClosestPin(mx, my, 28);
       const pointData = clickedPin ? { pinId: clickedPin.pinId } : { x: mx, y: my };
 
       if (!pendingWireStart) {
         pendingWireStart = pointData;
+        wirePreviewPos = { x: mx, y: my };
       } else {
-        // Evitar crear un cable de longitud 0 al hacer doble toque en el mismo punto
         const samePin = pendingWireStart.pinId && pointData.pinId && pendingWireStart.pinId === pointData.pinId;
-        const sameXY = !pendingWireStart.pinId && !pointData.pinId && Math.hypot(pendingWireStart.x - pointData.x, pendingWireStart.y - pointData.y) < 10;
+        const sameXY = !pendingWireStart.pinId && !pointData.pinId && Math.hypot(pendingWireStart.x - pointData.x, pendingWireStart.y - pointData.y) < 12;
         if (samePin || sameXY) {
           pendingWireStart = null;
+          wirePreviewPos = null;
           draw();
           return;
         }
@@ -1520,6 +1544,7 @@
         wireColorIdx++;
         wires.push({ from: pendingWireStart, to: pointData, color });
         pendingWireStart = null;
+        wirePreviewPos = null;
         recalcNetworkEquivalents();
         setAnchor();
         updateReadings();
@@ -1530,7 +1555,7 @@
     }
 
     const distRed = Math.hypot(mx - probes.red.x, my - (probes.red.y + 10));
-    if (distRed < 24) {
+    if (distRed < 26) {
       probes.red.dragging = true;
       probes.red.pinRef = null;
       setAnchor();
@@ -1538,7 +1563,7 @@
       return;
     }
     const distBlk = Math.hypot(mx - probes.black.x, my - (probes.black.y + 10));
-    if (distBlk < 24) {
+    if (distBlk < 26) {
       probes.black.dragging = true;
       probes.black.pinRef = null;
       setAnchor();
@@ -1547,21 +1572,21 @@
     }
 
     const mm = baseItems.multimeter;
-    const lcdY = mm.y + 23, lcdH = mm.h * 0.44;
-    const btnY = lcdY + lcdH + 11;
-    if (Math.hypot(mx - (mm.x + mm.w * 0.32), my - btnY) < 15) {
+    const lcdY = mm.y + 21, lcdH = mm.h * 0.44;
+    const btnY = lcdY + lcdH + 10;
+    if (Math.hypot(mx - (mm.x + mm.w * 0.32), my - btnY) < 16) {
       toggleMeterMode();
       return;
     }
 
     const sw = baseItems.switchComp;
-    if (Math.hypot(mx - (sw.x + sw.w / 2), my - (sw.y + sw.h / 2)) < 13) {
+    if (Math.hypot(mx - (sw.x + sw.w / 2), my - (sw.y + sw.h / 2)) < 14) {
       clickedSwitchCandidate = true;
     }
 
     for (let i = components.length - 1; i >= 0; i--) {
       const c = components[i];
-      if (mx >= c.x - 4 && mx <= c.x + c.w + 4 && my >= c.y - 4 && my <= c.y + c.h + 4) {
+      if (mx >= c.x - 6 && mx <= c.x + c.w + 6 && my >= c.y - 6 && my <= c.y + c.h + 6) {
         draggingItem = c;
         selectComponent(c.id);
         dragOffset.x = mx - c.x;
@@ -1587,6 +1612,11 @@
   function handlePointerMove(clientX, clientY) {
     const { x: mx, y: my } = getCanvasCoords(clientX, clientY);
     let needsDraw = false;
+
+    if (wireMode && pendingWireStart) {
+      wirePreviewPos = { x: mx, y: my };
+      needsDraw = true;
+    }
 
     ['red', 'black'].forEach(k => {
       const p = probes[k];
@@ -1628,7 +1658,7 @@
     if (clickedSwitchCandidate && typeof clientX === 'number') {
       const { x: mx, y: my } = getCanvasCoords(clientX, clientY);
       const movedDist = Math.hypot(mx - pointerStartPos.x, my - pointerStartPos.y);
-      if (movedDist < 5) {
+      if (movedDist < 6) {
         const nextState = sim.switchState === 'charge' ? 'discharge' : (sim.switchState === 'discharge' ? 'open' : 'charge');
         setSwitchState(nextState);
       }
@@ -1639,7 +1669,7 @@
       const p = probes[k];
       if (p.dragging) {
         p.dragging = false;
-        const nearPin = findClosestPin(p.x, p.y, 26);
+        const nearPin = findClosestPin(p.x, p.y, 28);
         if (nearPin) {
           p.pinRef = { pinId: nearPin.pinId };
           p.x = nearPin.x;
@@ -1663,24 +1693,34 @@
     removeWireAt(mx, my);
   });
 
-  canvas.addEventListener('mousedown', e => handlePointerDown(e.clientX, e.clientY));
+  canvas.addEventListener('mousedown', e => {
+    if (performance.now() - lastTouchTimestamp < 500) return;
+    handlePointerDown(e.clientX, e.clientY);
+  });
   window.addEventListener('mousemove', e => handlePointerMove(e.clientX, e.clientY));
-  window.addEventListener('mouseup', e => handlePointerUp(e.clientX, e.clientY));
+  window.addEventListener('mouseup', e => {
+    if (performance.now() - lastTouchTimestamp < 500) return;
+    handlePointerUp(e.clientX, e.clientY);
+  });
 
   canvas.addEventListener('touchstart', e => {
+    lastTouchTimestamp = performance.now();
     if (e.touches.length === 1) {
+      e.preventDefault();
       handlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
     }
-  }, { passive: true });
+  }, { passive: false });
 
   canvas.addEventListener('touchmove', e => {
-    if ((probes.red.dragging || probes.black.dragging || draggingItem) && e.touches.length === 1) {
+    lastTouchTimestamp = performance.now();
+    if (e.touches.length === 1) {
       e.preventDefault();
       handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, { passive: false });
 
   window.addEventListener('touchend', e => {
+    lastTouchTimestamp = performance.now();
     const touch = e.changedTouches && e.changedTouches[0];
     handlePointerUp(touch ? touch.clientX : undefined, touch ? touch.clientY : undefined);
   });
@@ -1894,7 +1934,7 @@
     draw();
 
     if (autoFinish) {
-      pauseSim('✅ Completado (10τ)');
+      pauseSim('✅ Completado');
     } else if (sim.running) {
       requestAnimationFrame(loop);
     }
@@ -1902,7 +1942,6 @@
 
   function updateReadings() {
     const tMin = sim.t / 60;
-    const tauMin = sim.tau / 60;
     const { isClosedLoop } = evaluateCircuitContinuity();
     const activeCurrentAmps = (isClosedLoop && sim.running) ? sim.i : (isClosedLoop ? computeInstantaneousCurrentAmps() : 0);
 
@@ -1915,8 +1954,8 @@
     document.getElementById('valQ').textContent = (sim.q * 1e6).toFixed(2) + ' µC';
     document.getElementById('valE').textContent = (sim.e * 1000).toFixed(2) + ' mJ';
     
-    document.getElementById('valTau').textContent = `${sim.tau.toFixed(2)} s (${tauMin.toFixed(2)} min)`;
-    document.getElementById('valT').textContent = `${sim.t.toFixed(1)} s (${tMin.toFixed(2)} min)`;
+    document.getElementById('valTau').textContent = `${sim.tau.toFixed(1)} s`;
+    document.getElementById('valT').textContent = `${sim.t.toFixed(1)}s (${tMin.toFixed(1)}m)`;
 
     document.getElementById('fVc').textContent = `V(t) = ${sim.v0}V · (1 - e^(-t/${sim.tau.toFixed(1)}s))`;
     document.getElementById('fI').textContent = `I(t) = ${(sim.v0/sim.req*1000).toFixed(3)}mA · e^(-t/${sim.tau.toFixed(1)}s)`;
@@ -1927,9 +1966,6 @@
     } else {
       document.getElementById('fLog').textContent = `ln(1 - V_C/V_0) = -t/${sim.tau.toFixed(1)}`;
     }
-
-    document.getElementById('analysisText').innerHTML = 
-      `<strong>R<sub>eq</sub>:</strong> ${(sim.req/1000).toFixed(1)}kΩ | <strong>C<sub>eq</sub>:</strong> ${(sim.ceq*1e6).toFixed(0)}µF | <strong>τ:</strong> ${sim.tau.toFixed(2)}s (${tauMin.toFixed(2)} min)`;
   }
 
   function updateCharts() {
