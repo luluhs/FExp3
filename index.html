@@ -131,7 +131,7 @@
     <div class="card flex flex-wrap justify-between items-center py-1.5 px-3 border-l-4 border-l-blue-500 gap-2">
       <div>
         <h1 class="text-sm sm:text-base font-bold text-sky-400 tracking-wide uppercase">⚡ Simulación Circuito RC Modular</h1>
-        <p class="text-xs text-slate-400"><strong>Autores:</strong> Salamanca Hernández, L. A. - Fontalvo Orozco, J. J.</p>
+        <p class="text-xs text-slate-400"><strong>Autores:</strong> Salamanca Hernández, L. A. - Fontalvo Orozco, J. J</p>
       </div>
       <div class="flex flex-wrap gap-1">
         <button class="btn btn-primary text-xs" onclick="setPreset('guia')">🎯 Guía 8</button>
@@ -143,6 +143,7 @@
     <div class="card flex flex-wrap items-center justify-between gap-1.5">
       <div class="flex flex-wrap gap-1 items-center">
         <button class="btn" id="wireModeBtn" onclick="toggleWireMode()">🧵 Cable: OFF</button>
+        <button class="btn" onclick="undoLastWire()" title="Borrar el último cable o cancelar cable pendiente">↩️ Cable</button>
         <button class="btn btn-purple" onclick="addComponent('resistor')" title="Agregar otra resistencia">➕ R</button>
         <button class="btn btn-purple" onclick="addComponent('capacitor')" title="Agregar otro capacitor">➕ C</button>
         <button class="btn btn-purple" onclick="addComponent('led')" title="Agregar LED indicador">➕ LED</button>
@@ -267,6 +268,8 @@
 
   let wireMode = false;
   let pendingWireStart = null;
+  let lastTapTime = 0;
+  let lastTapPos = { x: 0, y: 0 };
   let meterMode = 'V';
 
   let probes = {
@@ -382,10 +385,6 @@
 
   // ================= SOLUCIONADOR EQUIVALENTE DE RED (CON INTERRUPTOR SPDT 3 VÍAS) =================
   function getSwitchActiveEdges() {
-    // El interruptor SPDT tiene:
-    // - sw_in  (Terminal superior izquierda: Carga / +)
-    // - sw_gnd (Terminal inferior izquierda: Descarga / -)
-    // - sw_out (Terminal derecha: Común hacia R1)
     if (sim.switchState === 'charge') {
       return [['sw_in', 'sw_out']];
     } else if (sim.switchState === 'discharge') {
@@ -765,7 +764,6 @@
       { itemId: 'protoboard', pinId: 'pb_pos', name: 'Riel + Protoboard', x: pb.x + pb.w * 0.12, y: pb.y + pb.h * 0.11, color: '#ef4444' },
       { itemId: 'protoboard', pinId: 'pb_neg', name: 'Riel - Protoboard', x: pb.x + pb.w * 0.14, y: pb.y + pb.h * 0.89, color: '#3b82f6' },
 
-      // Switch SPDT de 3 terminales: Carga (+), Descarga (-), Común (Salida)
       { itemId: 'switchComp', pinId: 'sw_in',  name: 'Switch Terminal + (Carga)',    x: sw.x - 3, y: sw.y + 8,          color: '#22c55e' },
       { itemId: 'switchComp', pinId: 'sw_gnd', name: 'Switch Terminal - (Descarga)', x: sw.x - 3, y: sw.y + sw.h - 8,   color: '#3b82f6' },
       { itemId: 'switchComp', pinId: 'sw_out', name: 'Switch Común (Salida)',        x: sw.x + sw.w + 3, y: sw.y + sw.h * 0.5, color: '#f59e0b' }
@@ -1134,7 +1132,7 @@
     ctx.fillRect(bat.x + bat.w * 0.65, bat.y - 5, 9, 5);
     ctx.restore();
 
-    // 4. CONMUTADOR SPDT (3 PINES + PALANCA INTERNA VISIBLE)
+    // 4. CONMUTADOR SPDT
     const sw = baseItems.switchComp;
     if (activeStep && activeStep.highlightItem === 'switchComp') {
       drawHighlightBox(sw.x, sw.y, sw.w, sw.h);
@@ -1144,13 +1142,11 @@
     ctx.beginPath(); ctx.roundRect(sw.x, sw.y, sw.w, sw.h, 4); ctx.fill();
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2; ctx.stroke();
 
-    // Pines metálicos: Superior izq (+), Inferior izq (-), Derecho (Común)
     ctx.fillStyle = '#cbd5e1';
     ctx.fillRect(sw.x - 3, sw.y + 6, 3, 4);
     ctx.fillRect(sw.x - 3, sw.y + sw.h - 10, 3, 4);
     ctx.fillRect(sw.x + sw.w, sw.y + sw.h * 0.5 - 2, 3, 4);
 
-    // Dibujar contacto interno de la llave SPDT
     const pInX = sw.x + 5, pInY = sw.y + 8;
     const pGndX = sw.x + 5, pGndY = sw.y + sw.h - 8;
     const pOutX = sw.x + sw.w - 5, pOutY = sw.y + sw.h * 0.5;
@@ -1393,7 +1389,7 @@
     ctx.restore();
   }
 
-  // ================= CONTROLES DE CABLEADO =================
+  // ================= CONTROLES DE CABLEADO Y BORRADO DE CABLES =================
   function setWireMode(active, redraw = true) {
     wireMode = active;
     pendingWireStart = null;
@@ -1410,6 +1406,58 @@
 
   function toggleWireMode() {
     setWireMode(!wireMode, true);
+  }
+
+  function undoLastWire() {
+    if (pendingWireStart) {
+      pendingWireStart = null;
+      draw();
+      return;
+    }
+    if (wires.length > 0) {
+      wires.pop();
+      recalcNetworkEquivalents();
+      setAnchor();
+      updateReadings();
+      updateTutorialState();
+      draw();
+    }
+  }
+
+  // Busca si (mx, my) toca algún punto a lo largo de la curva Bézier de un cable
+  function findWireIndexAt(mx, my, tolerance = 14) {
+    for (let i = wires.length - 1; i >= 0; i--) {
+      const p1 = resolvePoint(wires[i].from);
+      const p2 = resolvePoint(wires[i].to);
+      const midX = (p1.x + p2.x) / 2;
+      const arcHeight = Math.min(35, Math.hypot(p2.x - p1.x, p2.y - p1.y) * 0.25 + 12);
+      const midY = Math.min(p1.y, p2.y) - arcHeight;
+
+      for (let step = 0; step <= 16; step++) {
+        const t = step / 16;
+        const bx = (1 - t) * (1 - t) * p1.x + 2 * (1 - t) * t * midX + t * t * p2.x;
+        const by = (1 - t) * (1 - t) * p1.y + 2 * (1 - t) * t * midY + t * t * p2.y;
+        if (Math.hypot(mx - bx, my - by) <= tolerance) {
+          return i;
+        }
+      }
+    }
+    return -1;
+  }
+
+  function removeWireAt(mx, my) {
+    const idx = findWireIndexAt(mx, my, 15);
+    if (idx !== -1) {
+      wires.splice(idx, 1);
+      pendingWireStart = null;
+      recalcNetworkEquivalents();
+      setAnchor();
+      updateReadings();
+      updateTutorialState();
+      draw();
+      return true;
+    }
+    return false;
   }
 
   // ================= INTERACCIÓN TÁCTIL Y RATÓN =================
@@ -1444,6 +1492,15 @@
     pointerStartPos = { x: mx, y: my };
     clickedSwitchCandidate = false;
 
+    // Detectar doble toque rápido (táctil o ratón) para borrar un cable en cualquier modo
+    const now = performance.now();
+    if (now - lastTapTime < 320 && Math.hypot(mx - lastTapPos.x, my - lastTapPos.y) < 22) {
+      lastTapTime = 0;
+      if (removeWireAt(mx, my)) return;
+    }
+    lastTapTime = now;
+    lastTapPos = { x: mx, y: my };
+
     if (wireMode) {
       const clickedPin = findClosestPin(mx, my, 26);
       const pointData = clickedPin ? { pinId: clickedPin.pinId } : { x: mx, y: my };
@@ -1451,6 +1508,14 @@
       if (!pendingWireStart) {
         pendingWireStart = pointData;
       } else {
+        // Evitar crear un cable de longitud 0 al hacer doble toque en el mismo punto
+        const samePin = pendingWireStart.pinId && pointData.pinId && pendingWireStart.pinId === pointData.pinId;
+        const sameXY = !pendingWireStart.pinId && !pointData.pinId && Math.hypot(pendingWireStart.x - pointData.x, pendingWireStart.y - pointData.y) < 10;
+        if (samePin || sameXY) {
+          pendingWireStart = null;
+          draw();
+          return;
+        }
         const color = wireColors[wireColorIdx % wireColors.length];
         wireColorIdx++;
         wires.push({ from: pendingWireStart, to: pointData, color });
@@ -1595,21 +1660,7 @@
 
   canvas.addEventListener('dblclick', e => {
     const { x: mx, y: my } = getCanvasCoords(e.clientX, e.clientY);
-    for (let i = wires.length - 1; i >= 0; i--) {
-      const p1 = resolvePoint(wires[i].from);
-      const p2 = resolvePoint(wires[i].to);
-      const midX = (p1.x + p2.x) / 2;
-      const midY = (p1.y + p2.y) / 2 - 12;
-      if (Math.hypot(mx - midX, my - midY) < 25 || Math.hypot(mx - p1.x, my - p1.y) < 16 || Math.hypot(mx - p2.x, my - p2.y) < 16) {
-        wires.splice(i, 1);
-        recalcNetworkEquivalents();
-        setAnchor();
-        updateReadings();
-        updateTutorialState();
-        draw();
-        break;
-      }
-    }
+    removeWireAt(mx, my);
   });
 
   canvas.addEventListener('mousedown', e => handlePointerDown(e.clientX, e.clientY));
